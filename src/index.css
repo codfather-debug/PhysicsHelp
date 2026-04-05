@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* KaTeX display block centering */
+.katex-display {
+  margin: 0.25rem 0;
+}
