@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Microscope, Layers, FlaskConical } from 'lucide-react';
+import { Microscope, Layers, FlaskConical, BookOpen } from 'lucide-react';
 import { TOPICS } from './data/problemSet';
 import { useExaminer } from './hooks/useExaminer';
 import TopicSelector from './components/TopicSelector';
@@ -10,11 +10,13 @@ import UnitInspector from './components/UnitInspector';
 import ScoreTracker from './components/ScoreTracker';
 import LogicBlockBuilder from './components/LogicBlockBuilder';
 import SandboxTab from './components/SandboxTab';
+import EquationSheetTab from './components/EquationSheetTab';
 
 const TABS = [
   { id: 'examiner', label: 'Medical Examiner', icon: Microscope },
   { id: 'scaffolding', label: 'Derivation Builder', icon: Layers },
   { id: 'sandbox', label: 'Sandbox', icon: FlaskConical },
+  { id: 'equations', label: 'Equation Sheet', icon: BookOpen },
 ];
 
 export default function App() {
@@ -131,6 +133,12 @@ export default function App() {
         {activeTab === 'sandbox' && (
           <div className="bg-white rounded-xl p-6 shadow-sm">
             <SandboxTab />
+          </div>
+        )}
+
+        {activeTab === 'equations' && (
+          <div className="bg-white rounded-xl p-6 shadow-sm">
+            <EquationSheetTab />
           </div>
         )}
       </main>
